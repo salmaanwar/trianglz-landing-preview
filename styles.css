@@ -493,3 +493,16 @@ html.motion body.scrolled .logo-pill { padding: 0 8px; }
   .how-pinned .step:nth-child(even) .step__text { left: auto; right: 0; }
   .how-pinned .step:nth-child(even) .step__media { grid-column: auto; order: 0; }
 }
+
+/* S1 hero: lassie inset-on-scroll + activity ticker */
+.hero__media { clip-path: inset(0px round 0px); transition: clip-path 1s cubic-bezier(.22, 1, .36, 1); }
+body.hero-inset .hero__media { clip-path: inset(clamp(12px, 2.2vw, 32px) round clamp(24px, 4.4vw, 64px)); }
+.hero::after { transition: clip-path 1s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0px round 0px); }
+body.hero-inset .hero::after { clip-path: inset(clamp(12px, 2.2vw, 32px) round clamp(24px, 4.4vw, 64px)); }
+.hero__ticker { display: grid; justify-items: center; margin-top: 28px; font-size: var(--fs-small); color: var(--on-media); }
+.hero__ticker li { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 10px; }
+.hero__ticker li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cta-bg); }
+.hero__ticker li:not(:first-child) { visibility: hidden; }
+.motion .hero__ticker li:not(:first-child) { visibility: visible; }
+.hero__ticker + .hero__body { margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .hero__media, .hero::after { transition: none; } }

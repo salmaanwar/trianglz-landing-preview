@@ -28,18 +28,24 @@
     onLeaveBack: () => document.body.classList.remove('scrolled'),
   });
 
-  // S1 hero: load-in, then the media insets into a rounded card on scroll-out
-  gsap.from('.hero__eyebrow, .hero__title span, .hero__body, .hero__cta > *', {
-    y: 40, opacity: 0, duration: 1.1, ease, stagger: 0.08, delay: 0.15,
+  // S1 hero (lassie trace): no entrance animation. As soon as you scroll, the media
+  // frame insets to a rounded card via a 1s CSS transition; it reverses at the top.
+  ScrollTrigger.create({
+    start: 8, end: 'max',
+    onEnter: () => document.body.classList.add('hero-inset'),
+    onLeaveBack: () => document.body.classList.remove('hero-inset'),
   });
-  gsap.fromTo('.hero__media', { clipPath: 'inset(0px round 0px)' }, {
-    clipPath: 'inset(16px round 32px)', ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
-  gsap.to('.hero__inner', {
-    y: -80, opacity: 0, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: '70% top', scrub: true },
-  });
+  // Activity line under the headline cycles through real facts (like lassie's ticker)
+  const items = gsap.utils.toArray('.hero__ticker li');
+  if (items.length > 1) {
+    gsap.set(items.slice(1), { autoAlpha: 0, y: 12 });
+    let i = 0;
+    setInterval(() => {
+      const cur = items[i], next = items[(i = (i + 1) % items.length)];
+      gsap.to(cur, { autoAlpha: 0, y: -12, duration: 0.45, ease: 'power2.in' });
+      gsap.fromTo(next, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease, delay: 0.35 });
+    }, 2800);
+  }
 
   const mm = gsap.matchMedia();
 
