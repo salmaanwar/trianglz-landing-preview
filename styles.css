@@ -199,7 +199,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .hero__title span { display: block; }
 .hero__title .accent { width: fit-content; margin-inline: auto; padding-bottom: .06em; background: linear-gradient(var(--cta-bg), var(--cta-bg)) 0 100% / 100% 6px no-repeat; }
-.hero__body { margin: 32px auto 0; max-width: 34ch; font-size: var(--fs-body); color: var(--on-media); text-wrap: pretty; }
+.hero__body { margin: 32px auto 0; max-width: 38ch; font-size: var(--fs-body); color: var(--on-media); text-wrap: pretty; }
 .hero__cta {
   justify-self: center; margin: 40px 0;
   width: min(100% - 2 * var(--gutter), 560px);
