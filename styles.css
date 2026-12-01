@@ -506,3 +506,6 @@ body.hero-inset .hero::after { clip-path: inset(clamp(12px, 2.2vw, 32px) round c
 .motion .hero__ticker li:not(:first-child) { visibility: visible; }
 .hero__ticker + .hero__body { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) { .hero__media, .hero::after { transition: none; } }
+
+/* Hero body on one line from tablet up (user, 2026-12-01) */
+@media (min-width: 768px) { .hero__body { max-width: none; white-space: nowrap; } }
